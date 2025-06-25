@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
-const fetch = require('node-fetch');
 const app = express();
+const fetch = require('node-fetch');
 
 app.get("/stats/:username", async (req, res) => {
   const username = req.params.username;
@@ -34,9 +34,14 @@ app.get("/stats/:username", async (req, res) => {
   });
 
   const json = await response.json();
-
   res.json(json);
 });
+
+const coreStatsRoute = require('./cards/coreStats');
+app.use('/api', coreStatsRoute);
+
+const streakRoute = require('./cards/streak');
+app.use('/streak', streakRoute);
 
 app.listen(3000, () => {
   console.log("Server running at http://localhost:3000");
