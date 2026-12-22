@@ -45,17 +45,27 @@ const run = async ({ url, token }, command) => {
  */
 const komarevCount = async (login) => {
   try {
+    // for-the-badge is the style that carries an aria-label with the count.
     const res = await axios.get(KOMAREV, {
-      params: { username: login },
+      params: { username: login, style: "for-the-badge" },
       timeout: TIMEOUT,
       responseType: "text",
     });
-    const match = /aria-label="[^"]*?:\s*([\d,]+)"/.exec(String(res.data));
-    return match ? parseInt(match[1].replace(/,/g, ""), 10) : 0;
+    const svg = String(res.data);
+    const label = /aria-label="[^"]*?:\s*([\d,]+)"/.exec(svg);
+    const texts = [...svg.matchAll(/>\s*([\d,]+)\s*<\/text>/g)];
+    const raw = label?.[1] ?? texts[texts.length - 1]?.[1] ?? "";
+    return parseInt(raw.replace(/,/g, ""), 10) || 0;
   } catch {
     return 0;
   }
 };
+
+/**
+ * Counts this low may still be waiting for their komarev.com import, so
+ * established counters skip the check and spend one command per view.
+ */
+const IMPORT_WINDOW = 100;
 
 /**
  * Count one view and return the new total.
@@ -68,12 +78,17 @@ const countView = async (login) => {
   if (!creds) {
     throw new Error("Views need an Upstash Redis database");
   }
-  const key = `views:${login.toLowerCase()}`;
+  const name = login.toLowerCase();
+  const key = `views:${name}`;
   const count = Number(await run(creds, ["INCR", key]));
-  if (count !== 1) {
+  if (count > IMPORT_WINDOW) {
     return count;
   }
-  // Only the request that created the key imports the old total.
+  // Import the old total once per username, whichever request gets here first.
+  const first = await run(creds, ["SET", `views-imported:${name}`, "1", "NX"]);
+  if (first !== "OK") {
+    return count;
+  }
   const previous = await komarevCount(login);
   return previous > 0
     ? Number(await run(creds, ["INCRBY", key, previous]))

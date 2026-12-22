@@ -126,7 +126,8 @@ describe("badge api", () => {
     mock.onPost(REDIS).reply((config) => {
       const command = JSON.parse(config.data);
       commands.push(command);
-      return [200, { result: command[0] === "INCR" ? 1 : 4645 }];
+      const result = { INCR: 1, SET: "OK", INCRBY: 4645 }[command[0]];
+      return [200, { result }];
     });
     mock
       .onGet(/komarev\.com/)
@@ -139,10 +140,40 @@ describe("badge api", () => {
     );
     expect(commands).toEqual([
       ["INCR", "views:rushhiii"],
+      ["SET", "views-imported:rushhiii", "1", "NX"],
       ["INCRBY", "views:rushhiii", 4644],
     ]);
+    expect(mock.history.get[0].params.style).toBe("for-the-badge");
     expect(sent(r)).toContain("PROFILE VIEWS: 4.6K");
     expect(r.headers["Cache-Control"]).toContain("no-store");
+  });
+
+  it("imports from komarev's plain style too, and repairs a low count", async () => {
+    const commands = [];
+    mock.onPost(REDIS).reply((config) => {
+      const command = JSON.parse(config.data);
+      commands.push(command);
+      const result = { INCR: 2, SET: "OK", INCRBY: 4648 }[command[0]];
+      return [200, { result }];
+    });
+    mock
+      .onGet(/komarev\.com/)
+      .reply(200, "<svg><text>Profile views</text><text>4,646</text></svg>");
+    const r = res();
+    await badge({ query: { username: "rushhiii", type: "views" } }, r);
+    expect(commands[2]).toEqual(["INCRBY", "views:rushhiii", 4646]);
+    expect(sent(r)).toContain("PROFILE VIEWS: 4,648");
+  });
+
+  it("skips the import when it already ran", async () => {
+    mock.onPost(REDIS).reply((config) => {
+      const command = JSON.parse(config.data);
+      return [200, { result: command[0] === "INCR" ? 3 : null }];
+    });
+    const r = res();
+    await badge({ query: { username: "rushhiii", type: "views" } }, r);
+    expect(sent(r)).toContain("PROFILE VIEWS: 3");
+    expect(mock.history.get).toHaveLength(0);
   });
 
   it("only imports once", async () => {
