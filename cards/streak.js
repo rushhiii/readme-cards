@@ -21,9 +21,13 @@ function formatFullDate(dateStr) {
   return d.toLocaleDateString('en-US', options); // e.g., Aug 21, 2023
 }
 
-
 router.get('/', async (req, res) => {
-  const username = req.query.user || req.query.username || '';
+  // Strict validation: username (user or username param) is required
+  const username = req.query.user || req.query.username;
+  if (!username || typeof username !== 'string' || username.trim() === '') {
+    res.status(400).json({ error: 'Required parameter missing: username or user' });
+    return;
+  }
   const themeName = req.query.theme || 'default';
   const theme = getTheme(themeName);
 
@@ -57,7 +61,8 @@ router.get('/', async (req, res) => {
       let longStart = null, longEnd = null;
       let tempStreak = 0, tempStart = null, tempEnd = null;
       let maxStreak = 0, maxStart = null, maxEnd = null;
-    //   let firstContributionDay = data.firstContributionDate;
+      // let firstContributionDay = data.firstContributionDate;
+
 
       // Find longest streak and its range
       for (let i = 0; i < allDays.length; i++) {
@@ -94,8 +99,8 @@ router.get('/', async (req, res) => {
       }
 
       // Find first and last non-zero contribution days for total range
-        // const firstContributionDay = allDays.find(d => d.contributionCount > 0)?.date || null;
-        // const lastContributionDay = allDays.slice().reverse().find(d => d.contributionCount > 0)?.date || null;
+      // const firstContributionDay = allDays.find(d => d.contributionCount > 0)?.date || null;
+      // const lastContributionDay = allDays.slice().reverse().find(d => d.contributionCount > 0)?.date || null;
 
       // Total range
       const totalRange =

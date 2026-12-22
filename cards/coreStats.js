@@ -21,7 +21,12 @@ function formatNumber(num) {
 
 
 router.get('/', async (req, res) => {
-    const u = req.query.username || '';
+    // Strict validation: username is required
+    const u = req.query.username;
+    if (!u || typeof u !== 'string' || u.trim() === '') {
+      res.status(400).json({ error: 'Required parameter missing: username' });
+      return;
+    }
     let theme = req.query.theme || 'default';
 
     // If theme=rex, override all style params
