@@ -6,6 +6,7 @@
 import { CSS_COLORS } from "../streak/colors.js";
 import { DAY_NAMES } from "../streak/stats.js";
 import { STREAK_THEMES } from "../streak/themes.js";
+import { CUSTOM_STREAK_THEMES } from "../../themes/custom.js";
 import { STREAK_TRANSLATIONS } from "../streak/translations.js";
 
 /**
@@ -220,7 +221,7 @@ const GRADIENT = /^-?[0-9]+,[a-f0-9]{3,8}(,[a-f0-9]{3,8})+$/;
  */
 const getRequestedTheme = (params) => {
   /** @type {Record<string, StreakTheme>} */
-  const themes = STREAK_THEMES;
+  const themes = { ...STREAK_THEMES, ...CUSTOM_STREAK_THEMES };
   const name = (params.theme || "default").replace(/_/g, "-").toLowerCase();
   const theme = { ...(themes[name] || themes.default) };
 

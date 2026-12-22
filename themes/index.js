@@ -1,3 +1,5 @@
+import { CUSTOM_THEMES } from "./custom.js";
+
 export const themes = {
   default: {
     title_color: "2f80ed",
@@ -462,6 +464,7 @@ export const themes = {
     icon_color: "ffffff",
     bg_color: "35,4158d0,c850c0,ffcc70",
   },
+  ...CUSTOM_THEMES,
 };
 
 export default themes;

@@ -23,6 +23,24 @@ markdown.
 ![Contributions](https://YOUR-DEPLOYMENT.vercel.app/api/contributors?username=octocat&limit=5)
 ```
 
+## House themes
+
+Two themes made for this deployment work on every card, the streak card
+included, next to all the upstream ones. Set them with `theme=`; colour
+parameters still override them.
+
+| Theme | Background | Titles | Text | Icons and rings |
+|---|---|---|---|---|
+| `rushhiii` | `1a1a1a` | `e0fbfc` | `e0fbfc` | `e0fbfc` |
+| `navy_gold` | `1a1a2e` | `ffd700` | `ffffff` | `00bfff` |
+
+`navy_gold` gives the streak card a gold flame and current-streak label and
+lime side labels. Both live in [themes/custom.js](themes/custom.js).
+
+```md
+![Stats](https://YOUR-DEPLOYMENT.vercel.app/api?username=octocat&show_icons=true&theme=navy_gold&hide_border=true&border_radius=10)
+```
+
 ## Deploy
 
 1. Create a GitHub token at <https://github.com/settings/tokens> (classic). No
@@ -55,7 +73,8 @@ npm run lint
 `/api/streak?user=USERNAME` (`username=` also works). Same parameters as
 [github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats):
 
-- `theme`: any of its themes (`dark`, `radical`, `tokyonight`…).
+- `theme`: any of its themes (`dark`, `radical`, `tokyonight`…), or a
+  [house theme](#house-themes).
 - Colours, as hex without `#` or CSS names: `background` (or a gradient
   `angle,color1,color2`), `border`, `stroke`, `ring`, `fire`,
   `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`,

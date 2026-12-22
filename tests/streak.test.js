@@ -189,6 +189,15 @@ describe("streak card", () => {
     expect(theme.border).toBe("#0000");
   });
 
+  it("resolves the custom themes, with _ or - in the name", () => {
+    expect(getRequestedTheme({ theme: "rushhiii" }).background).toBe("#1A1A1A");
+    for (const name of ["navy_gold", "navy-gold"]) {
+      const theme = getRequestedTheme({ theme: name });
+      expect(theme.background).toBe("#1A1A2E");
+      expect(theme.fire).toBe("#FFD700");
+    }
+  });
+
   it("builds a gradient background", () => {
     const theme = getRequestedTheme({ background: "45,ff0000,0000ff" });
     expect(theme.background).toBe("url(#gradient)");
