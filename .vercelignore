@@ -9,6 +9,7 @@ tests
 .env
 **/*.md
 **/*.svg
+!public/*.svg
 .eslintrc.json
 .prettierignore
 .pretterrc.json
