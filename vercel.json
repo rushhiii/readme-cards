@@ -1,14 +1,39 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/*.js": {
-      "memory": 128,
-      "maxDuration": 10
+    "api/**/*.js": {
+      "memory": 256,
+      "maxDuration": 30
     }
   },
-  "redirects": [
+  "rewrites": [
     {
-      "source": "/",
-      "destination": "https://github.com/anuraghazra/github-readme-stats"
+      "source": "/stats",
+      "destination": "/api"
+    },
+    {
+      "source": "/top-langs",
+      "destination": "/api/top-langs"
+    },
+    {
+      "source": "/pin",
+      "destination": "/api/pin"
+    },
+    {
+      "source": "/gist",
+      "destination": "/api/gist"
+    },
+    {
+      "source": "/wakatime",
+      "destination": "/api/wakatime"
+    },
+    {
+      "source": "/streak",
+      "destination": "/api/streak"
+    },
+    {
+      "source": "/contributors",
+      "destination": "/api/contributors"
     }
   ]
 }

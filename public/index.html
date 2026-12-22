@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>readme-cards</title>
+    <meta
+      name="description"
+      content="Stats, languages, streak and contribution cards for GitHub profile READMEs, from one deployment."
+    />
+    <meta
+      name="theme-color"
+      content="#0d1117"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --color-canvas: #ffffff;
+        --color-text: #1f2328;
+        --color-muted: #59636e;
+        --color-rule: #d1d9e0b3;
+        --color-code-bg: #f6f8fa;
+        --color-control-bg: #f6f8fa;
+        --color-control-border: #d1d9e0;
+        --color-accent: #0969da;
+        --color-accent-ink: #ffffff;
+        --color-focus: #0969da;
+        --font-body:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
+          Arial, sans-serif;
+        --font-code:
+          ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+          "Liberation Mono", monospace;
+        --radius: 6px;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 16px;
+        --space-4: 24px;
+        --space-5: 40px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --color-canvas: #0d1117;
+          --color-text: #f0f6fc;
+          --color-muted: #9198a1;
+          --color-rule: #3d444db3;
+          --color-code-bg: #151b23;
+          --color-control-bg: #151b23;
+          --color-control-border: #3d444d;
+          --color-accent: #4493f8;
+          --color-accent-ink: #0d1117;
+          --color-focus: #4493f8;
+        }
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--color-canvas);
+        color: var(--color-text);
+        font: 16px/1.5 var(--font-body);
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: var(--space-5) var(--space-4) 64px;
+      }
+      h1,
+      h2 {
+        font-weight: 600;
+        line-height: 1.25;
+        margin: var(--space-4) 0 var(--space-3);
+        padding-bottom: 0.3em;
+        border-bottom: 1px solid var(--color-rule);
+      }
+      h1 {
+        font-size: 2em;
+        margin-top: 0;
+      }
+      h2 {
+        font-size: 1.5em;
+        margin-top: var(--space-5);
+      }
+      p {
+        margin: 0 0 var(--space-3);
+      }
+      a {
+        color: var(--color-accent);
+        text-underline-offset: 0.2em;
+      }
+      code {
+        font: 85% / 1.45 var(--font-code);
+      }
+      :not(pre) > code {
+        padding: 0.2em 0.4em;
+        border-radius: var(--radius);
+        background: var(--color-code-bg);
+      }
+      :focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+      }
+
+      .lede {
+        color: var(--color-muted);
+        max-width: 62ch;
+      }
+
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: var(--space-3);
+        margin: var(--space-4) 0 0;
+      }
+      .field {
+        display: grid;
+        gap: var(--space-1);
+        min-width: 0;
+      }
+      .field label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .field-user {
+        flex: 1 1 220px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        font-size: 14px;
+        color: inherit;
+        min-height: 36px;
+        border-radius: var(--radius);
+        border: 1px solid var(--color-control-border);
+        background: var(--color-control-bg);
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 5px 12px;
+      }
+      button {
+        padding: 5px 16px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      .primary {
+        background: var(--color-accent);
+        border-color: transparent;
+        color: var(--color-accent-ink);
+      }
+
+      .card {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0 0 var(--space-3);
+      }
+      .card-frame {
+        min-height: 120px;
+        margin: 0 0 var(--space-3);
+      }
+      .snippet {
+        position: relative;
+      }
+      pre {
+        margin: 0;
+        padding: var(--space-3);
+        padding-right: 88px;
+        overflow-x: auto;
+        border-radius: var(--radius);
+        background: var(--color-code-bg);
+      }
+      pre code {
+        white-space: pre;
+        word-break: normal;
+      }
+      .copy {
+        position: absolute;
+        top: var(--space-2);
+        right: var(--space-2);
+        min-width: 68px;
+      }
+      .note {
+        color: var(--color-muted);
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 64px;
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--color-rule);
+        color: var(--color-muted);
+        font-size: 14px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button:active {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>readme-cards</h1>
+      <p class="lede">
+        Cards for a GitHub profile README, served from one deployment. Enter a
+        username to preview each card, then copy its markdown into your README.
+      </p>
+
+      <form id="controls">
+        <div class="field field-user">
+          <label for="user">GitHub username</label>
+          <input
+            id="user"
+            name="user"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            required
+            pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}"
+          />
+        </div>
+        <div class="field">
+          <label for="theme">Theme</label>
+          <select id="theme" name="theme">
+            <option value="">default</option>
+            <option>dark</option>
+            <option>radical</option>
+            <option>tokyonight</option>
+            <option>gruvbox</option>
+            <option>nord</option>
+            <option>dracula</option>
+            <option>onedark</option>
+            <option>github_dark</option>
+            <option>transparent</option>
+          </select>
+        </div>
+        <button class="primary" type="submit">Show cards</button>
+      </form>
+
+      <div id="cards"></div>
+
+      <footer>
+        <p>
+          Built on
+          <a href="https://github.com/anuraghazra/github-readme-stats"
+            >github-readme-stats</a
+          >
+          by Anurag Hazra,
+          <a href="https://github.com/DenverCoder1/github-readme-streak-stats"
+            >github-readme-streak-stats</a
+          >
+          by Jonah Lawrence and
+          <a
+            href="https://github.com/HwangTaehyun/github-repository-contribution-stats"
+            >github-repository-contribution-stats</a
+          >
+          by Taehyun Hwang. Every card takes its original query parameters.
+        </p>
+      </footer>
+    </main>
+
+    <template id="card-template">
+      <section>
+        <h2></h2>
+        <p class="note"></p>
+        <div class="card-frame">
+          <img class="card" loading="lazy" decoding="async" />
+        </div>
+        <div class="snippet">
+          <pre><code></code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+      </section>
+    </template>
+
+    <script>
+      const CARDS = [
+        {
+          title: "Stats",
+          note: "Stars, commits, pull requests, issues and a rank.",
+          path: "/api",
+          params: { show_icons: "true" },
+        },
+        {
+          title: "Top languages",
+          note: "Languages by size across your repositories.",
+          path: "/api/top-langs",
+          params: { layout: "compact" },
+        },
+        {
+          title: "Streak",
+          note: "Total contributions, current streak and longest streak.",
+          path: "/api/streak",
+          userParam: "user",
+          params: {},
+        },
+        {
+          title: "Contributions",
+          note: "Repositories you have committed to, ranked by stars. Add combine_all_yearly_contributions=true to count every year.",
+          path: "/api/contributors",
+          params: { limit: "5" },
+        },
+        {
+          title: "Pinned repository",
+          note: "Shows your most recently pushed repository. Change repo= to pin another.",
+          path: "/api/pin",
+          params: {},
+          needsRepo: true,
+        },
+      ];
+
+      const form = document.getElementById("controls");
+      const userInput = document.getElementById("user");
+      const themeInput = document.getElementById("theme");
+      const list = document.getElementById("cards");
+      const template = document.getElementById("card-template");
+
+      const query = new URLSearchParams(location.search);
+      userInput.value = query.get("user") || "rushhiii";
+      themeInput.value = query.get("theme") || "";
+
+      const cardURL = (card, user, theme, repo) => {
+        const params = new URLSearchParams({
+          [card.userParam || "username"]: user,
+          ...card.params,
+        });
+        if (card.needsRepo) {
+          params.set("repo", repo);
+        }
+        if (theme) {
+          params.set("theme", theme);
+        }
+        return `${location.origin}${card.path}?${params}`;
+      };
+
+      const render = async () => {
+        const user = userInput.value.trim();
+        const theme = themeInput.value;
+        let repo = "your-repo";
+        try {
+          const res = await fetch(
+            `https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=pushed&per_page=1&type=owner`,
+          );
+          const repos = res.ok ? await res.json() : [];
+          if (repos[0]) {
+            repo = repos[0].name;
+          }
+        } catch {
+          // Keep the placeholder; the snippet still shows where the name goes.
+        }
+
+        list.replaceChildren(
+          ...CARDS.map((card) => {
+            const node = template.content.firstElementChild.cloneNode(true);
+            const url = cardURL(card, user, theme, repo);
+            const markdown = `![${card.title}](${url})`;
+            node.querySelector("h2").textContent = card.title;
+            node.querySelector(".note").textContent = card.note;
+            const img = node.querySelector("img");
+            img.src = url;
+            img.alt = `${card.title} card for ${user}`;
+            node.querySelector("code").textContent = markdown;
+            const copy = node.querySelector(".copy");
+            copy.setAttribute("aria-label", `Copy ${card.title} markdown`);
+            copy.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(markdown);
+              } catch {
+                const range = document.createRange();
+                range.selectNodeContents(node.querySelector("code"));
+                getSelection().removeAllRanges();
+                getSelection().addRange(range);
+                return;
+              }
+              copy.textContent = "Copied";
+              setTimeout(() => (copy.textContent = "Copy"), 1600);
+            });
+            return node;
+          }),
+        );
+      };
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) {
+          return;
+        }
+        const next = new URLSearchParams({ user: userInput.value.trim() });
+        if (themeInput.value) {
+          next.set("theme", themeInput.value);
+        }
+        history.replaceState(null, "", `?${next}`);
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
