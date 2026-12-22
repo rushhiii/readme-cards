@@ -3,6 +3,12 @@
 Cards for GitHub profile READMEs, all served from one Vercel deployment with
 one set of GitHub tokens.
 
+<p align="center">
+  <img height="150" src="https://rushhiii-cards.vercel.app/api?username=rushhiii&show_icons=true&count_private=true&theme=navy_gold&hide_border=true&border_radius=10" alt="GitHub stats card in the navy_gold theme" />
+  <img height="150" src="https://rushhiii-cards.vercel.app/api/streak?user=rushhiii&theme=navy_gold&hide_border=true&border_radius=10" alt="Streak card in the navy_gold theme" />
+  <img height="150" src="https://rushhiii-cards.vercel.app/api/top-langs?username=rushhiii&layout=compact&theme=navy_gold&hide_border=true&border_radius=10&card_width=350" alt="Top languages card in the navy_gold theme" />
+</p>
+
 | Card | Path | Parameters |
 |---|---|---|
 | Stats | `/api` | [stats card](docs/stats-cards.md#github-stats-card) |
