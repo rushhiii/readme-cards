@@ -1,29 +1,79 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="72" alt="" />
+
 # readme-cards
 
-Cards for GitHub profile READMEs, all served from one Vercel deployment with
-one set of GitHub tokens.
+Stats, streak, languages, pins, contributions, badges and quotes for a GitHub
+profile README, all from one Vercel deployment.
 
-<p align="center">
-  <img height="150" src="https://rushhiii-cards.vercel.app/api?username=rushhiii&show_icons=true&count_private=true&theme=navy_gold&hide_border=true&border_radius=10" alt="GitHub stats card in the navy_gold theme" />
-  <img height="150" src="https://rushhiii-cards.vercel.app/api/streak?user=rushhiii&theme=navy_gold&hide_border=true&border_radius=10" alt="Streak card in the navy_gold theme" />
-  <img height="150" src="https://rushhiii-cards.vercel.app/api/top-langs?username=rushhiii&layout=compact&theme=navy_gold&hide_border=true&border_radius=10&card_width=350" alt="Top languages card in the navy_gold theme" />
+<p>
+  <a href="https://rushhiii-cards.vercel.app"><img src="https://img.shields.io/badge/live-rushhiii--cards-0e6470?style=for-the-badge&labelColor=1a1a1a&logo=vercel&logoColor=e0fbfc" alt="live: rushhiii--cards" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2b2b2b?style=for-the-badge&labelColor=1a1a1a" alt="license: MIT" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/node-%E2%89%A522-2b2b2b?style=for-the-badge&labelColor=1a1a1a&logo=nodedotjs&logoColor=e0fbfc" alt="node: at least 22" /></a>
+  <a href="https://github.com/rushhiii/readme-cards/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/rushhiii/readme-cards/test.yml?branch=main&style=for-the-badge&label=tests&labelColor=1a1a1a&color=2b2b2b&logo=jest&logoColor=e0fbfc" alt="Test status on main" /></a>
 </p>
 
-| Card | Path | Parameters |
-|---|---|---|
-| Stats | `/api` | [stats card](docs/stats-cards.md#github-stats-card) |
-| Top languages | `/api/top-langs` | [top languages card](docs/stats-cards.md#top-languages-card) |
-| Pinned repository | `/api/pin` | [extra pins](docs/stats-cards.md#github-extra-pins) |
-| Gist | `/api/gist` | [gist pins](docs/stats-cards.md#github-gist-pins) |
-| WakaTime | `/api/wakatime` | [stats-cards.md](docs/stats-cards.md) |
-| Streak | `/api/streak` | [streak](#streak) |
-| Contributions | `/api/contributors` | [contributions](#contributions) |
-| Badges: views, stars, forks, followers | `/api/badge` | [badges](#badges) |
-| Dev quote | `/api/quote` | [quote](#quote) |
+<p>
+  <a href="https://github.com/rushhiii?tab=repositories&sort=stargazers"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=stars&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Stars badge for rushhiii" /></a>
+  <a href="https://github.com/rushhiii?tab=repositories"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=forks&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Forks badge for rushhiii" /></a>
+  <a href="https://github.com/rushhiii?tab=followers"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=followers&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Followers badge for rushhiii" /></a>
+</p>
 
-Each card also answers at a short path (`/stats`, `/streak`, `/badge` and
-so on). The home page shows a username's whole profile section as GitHub
-will render it, with the markup to copy, all of it or one card at a time.
+**[Open the builder](https://rushhiii-cards.vercel.app)** ·
+[Cards](#cards) ·
+[Quick start](#quick-start) ·
+[Themes](#themes) ·
+[Deploy your own](#deploy-your-own) ·
+[Run locally](#run-locally)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/home-dark.png" />
+  <img src=".github/assets/home-light.png" width="800" alt="The home page: a username and theme picker above a preview of the badges, stats, streak and languages as GitHub shows them" />
+</picture>
+
+</div>
+
+## Cards
+
+These are live, drawn by this deployment in the `rushhiii` theme. Click one
+for its parameters.
+
+<p align="center">
+  <a href="docs/stats-cards.md#github-stats-card"><img height="160" src="https://rushhiii-cards.vercel.app/api?username=rushhiii&show_icons=true&count_private=true&theme=rushhiii&hide_border=true&border_radius=10" alt="Stats card: stars, commits, pull requests, issues and rank" /></a>
+  <a href="docs/cards.md#streak"><img height="160" src="https://rushhiii-cards.vercel.app/api/streak?user=rushhiii&theme=rushhiii&hide_border=true&border_radius=10" alt="Streak card: total contributions, current and longest streak" /></a>
+</p>
+<p align="center">
+  <a href="docs/stats-cards.md#top-languages-card"><img height="160" src="https://rushhiii-cards.vercel.app/api/top-langs?username=rushhiii&layout=compact&card_width=400&langs_count=8&theme=rushhiii&hide_border=true&border_radius=10" alt="Top languages card" /></a>
+  <a href="docs/cards.md#contributions"><img height="160" src="https://rushhiii-cards.vercel.app/api/contributors?username=rushhiii&limit=5&combine_all_yearly_contributions=true&theme=rushhiii&hide_border=true&border_radius=10" alt="Contributions card: repositories contributed to, with ranks" /></a>
+</p>
+<p align="center">
+  <a href="docs/stats-cards.md#github-extra-pins"><img height="130" src="https://rushhiii-cards.vercel.app/api/pin?username=rushhiii&repo=bashfolio&theme=rushhiii&hide_border=true&border_radius=10" alt="Pinned repository card for bashfolio" /></a>
+  <a href="docs/stats-cards.md#github-extra-pins"><img height="130" src="https://rushhiii-cards.vercel.app/api/pin?username=rushhiii&repo=viora&theme=rushhiii&hide_border=true&border_radius=10" alt="Pinned repository card for viora" /></a>
+</p>
+<p align="center">
+  <a href="docs/cards.md#quote"><img height="160" src="https://rushhiii-cards.vercel.app/api/quote?type=horizontal&theme=rushhiii&hide_border=true&border_radius=10" alt="A programming quote" /></a>
+</p>
+
+| Card | Path | Short path | Parameters |
+|---|---|---|---|
+| Stats | `/api` | `/stats` | [Stats card](docs/stats-cards.md#github-stats-card) |
+| Streak | `/api/streak` | `/streak` | [Streak](docs/cards.md#streak) |
+| Top languages | `/api/top-langs` | `/top-langs` | [Top languages card](docs/stats-cards.md#top-languages-card) |
+| Contributions | `/api/contributors` | `/contributors` | [Contributions](docs/cards.md#contributions) |
+| Pinned repository | `/api/pin` | `/pin` | [Extra pins](docs/stats-cards.md#github-extra-pins) |
+| Gist | `/api/gist` | `/gist` | [Gist pins](docs/stats-cards.md#github-gist-pins) |
+| WakaTime | `/api/wakatime` | `/wakatime` | [WakaTime card](docs/stats-cards.md#wakatime-stats-card) |
+| Badges: views, stars, forks, followers | `/api/badge` | `/badge` | [Badges](docs/cards.md#badges) |
+| Dev quote | `/api/quote` | `/quote` | [Quote](docs/cards.md#quote) |
+
+## Quick start
+
+1. Open [the builder](https://rushhiii-cards.vercel.app) and type a GitHub username.
+2. Pick a theme and check it on GitHub's dark and light backgrounds.
+3. Copy the whole README section, or click a card to copy just that one.
+
+Or write the image links by hand, with your own deployment's address:
 
 ```md
 ![Stats](https://YOUR-DEPLOYMENT.vercel.app/api?username=octocat&show_icons=true)
@@ -31,25 +81,26 @@ will render it, with the markup to copy, all of it or one card at a time.
 ![Contributions](https://YOUR-DEPLOYMENT.vercel.app/api/contributors?username=octocat&limit=5)
 ```
 
-## House themes
+## Themes
 
-Two themes made for this deployment work on every card, the streak card
-included, next to all the upstream ones. Set them with `theme=`; colour
-parameters still override them.
+Two themes made for this deployment work on every card. Set them with
+`theme=`; colour parameters still override them.
+
+| `theme=rushhiii` | `theme=navy_gold` |
+|:---:|:---:|
+| <img height="150" src="https://rushhiii-cards.vercel.app/api/streak?user=rushhiii&theme=rushhiii&hide_border=true&border_radius=10" alt="Streak card in the rushhiii theme" /> | <img height="150" src="https://rushhiii-cards.vercel.app/api/streak?user=rushhiii&theme=navy_gold&hide_border=true&border_radius=10" alt="Streak card in the navy_gold theme" /> |
+| <img height="150" src="https://rushhiii-cards.vercel.app/api/top-langs?username=rushhiii&layout=compact&card_width=400&theme=rushhiii&hide_border=true&border_radius=10" alt="Top languages card in the rushhiii theme" /> | <img height="150" src="https://rushhiii-cards.vercel.app/api/top-langs?username=rushhiii&layout=compact&card_width=400&theme=navy_gold&hide_border=true&border_radius=10" alt="Top languages card in the navy_gold theme" /> |
 
 | Theme | Background | Titles | Text | Icons and rings |
 |---|---|---|---|---|
 | `rushhiii` | `1a1a1a` | `e0fbfc` | `e0fbfc` | `e0fbfc` |
 | `navy_gold` | `1a1a2e` | `ffd700` | `ffffff` | `00bfff` |
 
-`navy_gold` gives the streak card a gold flame and current-streak label and
-lime side labels. Both live in [themes/custom.js](themes/custom.js).
+`navy_gold` gives the streak card a gold flame and lime side labels. Both
+themes live in [themes/custom.js](themes/custom.js). The upstream themes work
+too: see [the theme gallery](themes/README.md).
 
-```md
-![Stats](https://YOUR-DEPLOYMENT.vercel.app/api?username=octocat&show_icons=true&theme=navy_gold&hide_border=true&border_radius=10)
-```
-
-## Deploy
+## Deploy your own
 
 1. Create a GitHub token at <https://github.com/settings/tokens> (classic). No
    scopes are needed for public data; add `repo` to count private
@@ -61,11 +112,14 @@ lime side labels. Both live in [themes/custom.js](themes/custom.js).
 |---|---|
 | `PAT_1` | GitHub token. Add `PAT_2`, `PAT_3`… to spread the rate limit; a failing token falls through to the next. |
 | `WHITELIST` | Optional. Comma-separated usernames allowed to use the deployment, e.g. `rushhiii,a-friend`. Leave unset to allow anyone. |
+| `GIST_WHITELIST` | Optional. The same, for gist IDs. |
+| `EXCLUDE_REPO` | Optional. Comma-separated repositories to leave out of the stats, languages and contributions cards, by name only (`my-repo`, not `me/my-repo`). |
 | `CACHE_SECONDS` | Optional. Overrides every card's cache time. |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Only for the views badge. Set by connecting an Upstash Redis database (Storage tab in Vercel); `UPSTASH_REDIS_REST_URL` and `_TOKEN` also work. |
 
-Tokens expire. When every card shows "Every PAT_* token failed", make a new
-token and replace `PAT_1`.
+> [!NOTE]
+> Tokens expire. When every card shows "Every PAT_* token failed", make a new
+> token and replace `PAT_1`.
 
 ## Run locally
 
@@ -77,76 +131,14 @@ npm test
 npm run lint
 ```
 
-## Streak
-
-`/api/streak?user=USERNAME` (`username=` also works). Same parameters as
-[github-readme-streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats):
-
-- `theme`: any of its themes (`dark`, `radical`, `tokyonight`…), or a
-  [house theme](#house-themes).
-- Colours, as hex without `#` or CSS names: `background` (or a gradient
-  `angle,color1,color2`), `border`, `stroke`, `ring`, `fire`,
-  `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`,
-  `excludeDaysLabel`.
-- `hide_border`, `border_radius`, `card_width`, `card_height`.
-- `hide_total_contributions`, `hide_current_streak`, `hide_longest_streak`.
-- `locale` (e.g. `de`, `ja`, `he`), `date_format` (PHP style, e.g. `j/n[/Y]`),
-  `short_numbers`.
-- `mode=weekly`, `exclude_days=Sat,Sun`, `starting_year`.
-- `disable_animations=true`, `type=json` for the raw numbers.
-- `cache_seconds`: 1800 to 86400, default 10800.
-
-## Contributions
-
-`/api/contributors?username=USERNAME`. Same parameters as
-[github-repository-contribution-stats](https://github.com/HwangTaehyun/github-repository-contribution-stats):
-
-- `limit`: how many repositories to show.
-- `combine_all_yearly_contributions=true`: count commits from every year
-  (includes your own repositories), instead of GitHub's recent list.
-- `order_by`: `stars` (default) or `contributions`.
-- `hide`: ranks to leave out, e.g. `B,B%2B`.
-- `hide_contributor_rank=false`: also rank you among each repository's
-  contributors.
-- `theme`, `title_color`, `text_color`, `icon_color`, `bg_color`,
-  `border_color`, `border_radius`, `hide_border`, `hide_title`,
-  `custom_title`, `line_height`, `locale`, `disable_animations`.
-- `cache_seconds`: 14400 to 172800, default 14400.
-
-## Badges
-
-`/api/badge?username=USERNAME&type=TYPE`, drawn like shields.io's
-`for-the-badge` style.
-
-- `type`: `views`, `stars` (across your public repositories, forks
-  included), `forks` or `followers`.
-- `label`: text on the left; defaults to the type's name.
-- `labelColor`, `color` (the count's side), `logoColor`: hex without `#`,
-  shields names (`gray`, `blue`…) or CSS names. Text turns dark on light
-  colours.
-- `logo`: `star`, `fork`, `person-add`, `eye`, `repo`, `github` or `none`.
-  Each type has its own default; views has none.
-- `abbreviated=true`: `4.6K` instead of `4,644`.
-- `cache_seconds`: 1800 to 86400, default 14400. The views badge is never
-  cached, since each load is a view.
-
-The views badge needs Redis (see [Deploy](#deploy)). Each request counts one
-view; `count=false` shows the total without counting, which the home page
-uses for its preview. The first count for a username imports the total
-komarev.com already shows, so moving a badge here keeps its history.
-
-## Quote
-
-`/api/quote` gives a random programming quote, a new one each hour by
-default.
-
-- `type`: `vertical` (300×300, default) or `horizontal` (600×200).
-- `theme` and the usual colours: the quote takes `title_color`, the author
-  `text_color`, the quote marks `icon_color`. The original service's names
-  work too: `quoteColor`, `authorColor`, `symbolColor`, `backgroundColor`,
-  `borderColor`.
-- `hide_border`, `border_radius`, `disable_animations`.
-- `cache_seconds`: 600 to 86400, default 3600.
+| Folder | What is in it |
+|---|---|
+| [`api/`](api) | One Vercel function per card |
+| [`src/`](src) | Fetching from GitHub, drawing the SVGs, caching |
+| [`themes/`](themes) | Upstream themes, plus the two in `custom.js` |
+| [`public/`](public) | The home page |
+| [`docs/`](docs) | Every card's parameters |
+| [`tests/`](tests) | Jest tests |
 
 ## Credits
 
