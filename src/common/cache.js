@@ -70,6 +70,16 @@ const CACHE_TTL = {
     MIN: DURATIONS.FOUR_HOURS,
     MAX: DURATIONS.TWO_DAY,
   },
+  BADGE: {
+    DEFAULT: DURATIONS.FOUR_HOURS,
+    MIN: DURATIONS.THIRTY_MINUTES,
+    MAX: DURATIONS.ONE_DAY,
+  },
+  QUOTE: {
+    DEFAULT: DURATIONS.ONE_HOUR,
+    MIN: DURATIONS.TEN_MINUTES,
+    MAX: DURATIONS.ONE_DAY,
+  },
   ERROR: DURATIONS.TEN_MINUTES,
 };
 
@@ -158,6 +168,7 @@ const setErrorCacheHeaders = (res) => {
 };
 
 export {
+  disableCaching,
   resolveCacheSeconds,
   setCacheHeaders,
   setErrorCacheHeaders,

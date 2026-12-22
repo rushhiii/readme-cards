@@ -1,7 +1,7 @@
 {
   "name": "readme-cards",
   "version": "1.0.0",
-  "description": "GitHub README cards (stats, top languages, pins, streak, contributors) from one Vercel deployment",
+  "description": "GitHub README cards (stats, top languages, pins, streak, contributors, badges, quotes) from one Vercel deployment",
   "keywords": [
     "github-readme-stats",
     "readme-stats",

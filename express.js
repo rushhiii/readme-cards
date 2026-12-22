@@ -7,6 +7,8 @@ import wakatimeCard from "./api/wakatime.js";
 import gistCard from "./api/gist.js";
 import streakCard from "./api/streak.js";
 import contributorsCard from "./api/contributors.js";
+import badge from "./api/badge.js";
+import quoteCard from "./api/quote.js";
 import express from "express";
 
 const app = express();
@@ -20,6 +22,8 @@ const routes = [
   ["/api/gist", "/gist", gistCard],
   ["/api/streak", "/streak", streakCard],
   ["/api/contributors", "/contributors", contributorsCard],
+  ["/api/badge", "/badge", badge],
+  ["/api/quote", "/quote", quoteCard],
 ];
 for (const [path, alias, handler] of routes) {
   app.get([path, alias], handler);

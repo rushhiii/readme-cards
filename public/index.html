@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-accent="ice">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>readme-cards</title>
+    <title>rushhiii-cards</title>
     <meta
       name="description"
-      content="Stats, languages, streak and contribution cards for GitHub profile READMEs, from one deployment."
+      content="Badges, stats, streak, languages, pinned repositories, contributions and a dev quote for a GitHub profile README, from one deployment."
     />
     <meta
       name="theme-color"
@@ -18,20 +18,19 @@
       content="#ffffff"
       media="(prefers-color-scheme: light)"
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link id="favicon" rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <style>
       :root {
         color-scheme: light dark;
         --color-canvas: #ffffff;
         --color-text: #1f2328;
         --color-muted: #59636e;
-        --color-rule: #d1d9e0b3;
-        --color-code-bg: #f6f8fa;
-        --color-control-bg: #f6f8fa;
+        --color-rule: #d1d9e0;
+        --color-surface: #f6f8fa;
         --color-control-border: #d1d9e0;
         --color-accent: #0969da;
         --color-accent-ink: #ffffff;
-        --color-focus: #0969da;
         --font-body:
           -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica,
           Arial, sans-serif;
@@ -39,26 +38,54 @@
           ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
           "Liberation Mono", monospace;
         --radius: 6px;
+        --radius-frame: 10px;
         --space-1: 4px;
         --space-2: 8px;
-        --space-3: 16px;
-        --space-4: 24px;
-        --space-5: 40px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 40px;
+        --space-7: 64px;
+      }
+      :root[data-accent="ice"] {
+        --color-accent: #0e6470;
+      }
+      :root[data-accent="gold"] {
+        --color-accent: #7f6200;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --color-canvas: #0d1117;
           --color-text: #f0f6fc;
           --color-muted: #9198a1;
-          --color-rule: #3d444db3;
-          --color-code-bg: #151b23;
-          --color-control-bg: #151b23;
+          --color-rule: #3d444d;
+          --color-surface: #151b23;
           --color-control-border: #3d444d;
           --color-accent: #4493f8;
           --color-accent-ink: #0d1117;
-          --color-focus: #4493f8;
+        }
+        :root[data-accent="ice"] {
+          --color-accent: #e0fbfc;
+        }
+        :root[data-accent="gold"] {
+          --color-accent: #ffd700;
         }
       }
+
+      /* The preview frame is GitHub's own canvas, whatever the page uses. */
+      .frame[data-canvas="dark"] {
+        --gh-canvas: #0d1117;
+        --gh-text: #f0f6fc;
+        --gh-rule: #3d444db3;
+        --gh-border: #3d444d;
+      }
+      .frame[data-canvas="light"] {
+        --gh-canvas: #ffffff;
+        --gh-text: #1f2328;
+        --gh-rule: #d1d9e0b3;
+        --gh-border: #d1d9e0;
+      }
+
       *,
       *::before,
       *::after {
@@ -78,69 +105,86 @@
         font: 16px/1.5 var(--font-body);
       }
       main {
-        max-width: 880px;
+        max-width: 944px;
         margin: 0 auto;
-        padding: var(--space-5) var(--space-4) 64px;
-      }
-      h1,
-      h2 {
-        font-weight: 600;
-        line-height: 1.25;
-        margin: var(--space-4) 0 var(--space-3);
-        padding-bottom: 0.3em;
-        border-bottom: 1px solid var(--color-rule);
-      }
-      h1 {
-        font-size: 2em;
-        margin-top: 0;
-      }
-      h2 {
-        font-size: 1.5em;
-        margin-top: var(--space-5);
-      }
-      p {
-        margin: 0 0 var(--space-3);
+        padding: var(--space-5) var(--space-5) var(--space-7);
       }
       a {
         color: var(--color-accent);
         text-underline-offset: 0.2em;
       }
-      code {
-        font: 85% / 1.45 var(--font-code);
-      }
-      :not(pre) > code {
-        padding: 0.2em 0.4em;
-        border-radius: var(--radius);
-        background: var(--color-code-bg);
-      }
       :focus-visible {
-        outline: 2px solid var(--color-focus);
+        outline: 2px solid var(--color-accent);
         outline-offset: 2px;
       }
+      code {
+        font: 85% / 1.5 var(--font-code);
+      }
+      kbd {
+        font: 12px var(--font-code);
+        padding: 1px 5px;
+        border: 1px solid var(--color-control-border);
+        border-bottom-width: 2px;
+        border-radius: var(--radius);
+      }
+      @media (hover: none) and (pointer: coarse) {
+        .kbd-hint {
+          display: none;
+        }
+      }
 
+      .masthead {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-weight: 600;
+      }
+      .masthead img {
+        border-radius: 7px;
+      }
+      h1 {
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+        line-height: 1.25;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin: var(--space-5) 0 var(--space-2);
+        max-width: 32ch;
+      }
       .lede {
         color: var(--color-muted);
-        max-width: 62ch;
+        max-width: 60ch;
+        margin: 0;
       }
 
       form {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: minmax(12rem, 1fr) auto auto;
+        gap: var(--space-4) var(--space-4);
         align-items: end;
-        gap: var(--space-3);
-        margin: var(--space-4) 0 0;
+        margin: var(--space-5) 0 0;
       }
       .field {
         display: grid;
         gap: var(--space-1);
         min-width: 0;
       }
-      .field label {
+      .field > label,
+      legend {
         font-size: 14px;
         font-weight: 600;
+        padding: 0;
       }
-      .field-user {
-        flex: 1 1 220px;
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+      }
+      .themes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: var(--space-1);
       }
       input,
       select,
@@ -148,20 +192,21 @@
         font: inherit;
         font-size: 14px;
         color: inherit;
-        min-height: 36px;
+        min-height: 40px;
         border-radius: var(--radius);
         border: 1px solid var(--color-control-border);
-        background: var(--color-control-bg);
+        background: var(--color-surface);
       }
-      input,
+      input[type="text"],
       select {
         width: 100%;
-        padding: 5px 12px;
+        padding: 6px 12px;
       }
       button {
-        padding: 5px 16px;
+        padding: 6px 16px;
         font-weight: 500;
         cursor: pointer;
+        white-space: nowrap;
       }
       button:active {
         transform: translateY(1px);
@@ -170,51 +215,238 @@
         background: var(--color-accent);
         border-color: transparent;
         color: var(--color-accent-ink);
+        font-weight: 600;
+      }
+      .swatch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        min-height: 40px;
+        padding: 6px 14px 6px 10px;
+        border: 1px solid var(--color-control-border);
+        border-radius: var(--radius);
+        background: var(--color-surface);
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .swatch input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        margin: 0;
+        cursor: pointer;
+      }
+      .swatch:has(input:checked) {
+        border-color: var(--color-accent);
+        box-shadow: inset 0 0 0 1px var(--color-accent);
+      }
+      .swatch:has(input:focus-visible) {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+      }
+      .dots {
+        display: inline-flex;
+      }
+      .dots i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid #8888;
+        margin-left: -4px;
+      }
+      .dots i:first-child {
+        margin-left: 0;
+      }
+      .more {
+        width: auto;
+        min-width: 160px;
       }
 
-      .card {
-        display: block;
-        max-width: 100%;
-        height: auto;
-        margin: 0 0 var(--space-3);
+      .preview {
+        margin-top: var(--space-6);
       }
-      .card-frame {
-        min-height: 120px;
+      .preview-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: var(--space-3);
+      }
+      .preview-bar h2 {
+        font-size: 1.1rem;
+        margin: 0;
+        margin-right: auto;
+      }
+      .canvas-toggle {
+        display: inline-flex;
+        border: 1px solid var(--color-control-border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .canvas-toggle button {
+        border: 0;
+        border-radius: 0;
+        min-height: 38px;
+        background: transparent;
+        color: var(--color-muted);
+      }
+      .canvas-toggle button + button {
+        border-left: 1px solid var(--color-control-border);
+      }
+      .canvas-toggle button[aria-pressed="true"] {
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-weight: 600;
+      }
+
+      .frame {
+        background: var(--gh-canvas);
+        color: var(--gh-text);
+        border: 1px solid var(--gh-border);
+        border-radius: var(--radius-frame);
+        padding: var(--space-5);
+        transition: background-color 200ms ease;
+      }
+      .frame[aria-busy="true"] .markdown-body {
+        opacity: 0.55;
+      }
+      /* GitHub's README type, so headings and gaps match the profile. */
+      .markdown-body {
+        font: 16px/1.5 var(--font-body);
+        transition: opacity 200ms ease;
+      }
+      .markdown-body > :first-child {
+        margin-top: 0;
+      }
+      .markdown-body h2 {
+        font-size: 1.5em;
+        font-weight: 600;
+        line-height: 1.25;
+        margin: 24px 0 16px;
+        padding-bottom: 0.3em;
+        border-bottom: 1px solid var(--gh-rule);
+      }
+      .markdown-body img {
+        max-width: 100%;
+        object-fit: contain;
+        vertical-align: middle;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: outline-color 150ms ease;
+        outline: 2px solid transparent;
+        outline-offset: 3px;
+      }
+      .markdown-body img[height="32"] {
+        border-radius: 0;
+      }
+      .markdown-body img:hover {
+        outline-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+      }
+      .markdown-body img.is-selected {
+        outline-color: var(--color-accent);
+      }
+      .markdown-body a:focus-visible {
+        outline: none;
+      }
+      .markdown-body a:focus-visible img,
+      .markdown-body img:focus-visible {
+        outline-color: var(--color-accent);
+      }
+      .hint {
+        color: var(--color-muted);
+        font-size: 14px;
+        margin: var(--space-3) 0 0;
+      }
+
+      .inspector {
+        margin-top: var(--space-4);
+        padding: var(--space-4) var(--space-5);
+        border: 1px solid
+          color-mix(in srgb, var(--color-accent) 40%, var(--color-rule));
+        background: var(--color-surface);
+        border-radius: var(--radius-frame);
+      }
+      .inspector h3 {
+        font-size: 1rem;
+        margin: 0 0 var(--space-1);
+      }
+      .inspector p {
         margin: 0 0 var(--space-3);
+        color: var(--color-muted);
+        font-size: 14px;
       }
       .snippet {
-        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-2);
+        align-items: start;
       }
       pre {
         margin: 0;
         padding: var(--space-3);
-        padding-right: 88px;
         overflow-x: auto;
         border-radius: var(--radius);
-        background: var(--color-code-bg);
+        background: var(--color-canvas);
+        border: 1px solid var(--color-rule);
       }
+      /* Wrap long URLs: a line wider than the screen makes iOS enlarge text. */
       pre code {
-        white-space: pre;
-        word-break: normal;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
       }
-      .copy {
-        position: absolute;
-        top: var(--space-2);
-        right: var(--space-2);
-        min-width: 68px;
+      .inspector-links {
+        margin: var(--space-2) 0 0;
+        font-size: 14px;
       }
-      .note {
+      details {
+        margin-top: var(--space-5);
+      }
+      summary {
+        cursor: pointer;
         color: var(--color-muted);
         font-size: 14px;
       }
+      details pre {
+        margin-top: var(--space-3);
+        max-height: 420px;
+      }
+
       footer {
-        margin-top: 64px;
-        padding-top: var(--space-3);
+        margin-top: var(--space-7);
+        padding-top: var(--space-4);
         border-top: 1px solid var(--color-rule);
         color: var(--color-muted);
         font-size: 14px;
       }
+      footer p {
+        max-width: 72ch;
+      }
+
+      @media (max-width: 600px) {
+        main {
+          padding: var(--space-4) var(--space-4) var(--space-6);
+        }
+        .frame {
+          padding: var(--space-4) var(--space-3);
+        }
+        .more {
+          flex: 1 1 100%;
+        }
+      }
+      @media (max-width: 860px) {
+        form {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        fieldset {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
         button:active {
           transform: none;
         }
@@ -223,18 +455,24 @@
   </head>
   <body>
     <main>
-      <h1>readme-cards</h1>
+      <div class="masthead">
+        <img id="mark" src="/favicon.svg" width="28" height="28" alt="" />
+        <span>rushhiii-cards</span>
+      </div>
+
+      <h1>Every card on a GitHub profile, from one deployment</h1>
       <p class="lede">
-        Cards for a GitHub profile README, served from one deployment. Enter a
-        username to preview each card, then copy its markdown into your README.
+        Type a username. The preview is the README section exactly as GitHub
+        will show it: copy all of it, or click a card to copy just that one.
       </p>
 
       <form id="controls">
-        <div class="field field-user">
+        <div class="field">
           <label for="user">GitHub username</label>
           <input
             id="user"
             name="user"
+            type="text"
             autocomplete="off"
             autocapitalize="off"
             spellcheck="false"
@@ -242,27 +480,87 @@
             pattern="[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}"
           />
         </div>
-        <div class="field">
-          <label for="theme">Theme</label>
-          <select id="theme" name="theme">
-            <option value="">default</option>
-            <option>rushhiii</option>
-            <option>navy_gold</option>
-            <option>dark</option>
-            <option>radical</option>
-            <option>tokyonight</option>
-            <option>gruvbox</option>
-            <option>nord</option>
-            <option>dracula</option>
-            <option>onedark</option>
-            <option>github_dark</option>
-            <option>transparent</option>
-          </select>
-        </div>
-        <button class="primary" type="submit">Show cards</button>
+        <fieldset>
+          <legend>Theme</legend>
+          <div class="themes">
+            <label class="swatch">
+              <input type="radio" name="theme" value="rushhiii" />
+              <span class="dots" aria-hidden="true"
+                ><i style="background: #1a1a1a"></i
+                ><i style="background: #e0fbfc"></i
+              ></span>
+              rushhiii
+            </label>
+            <label class="swatch">
+              <input type="radio" name="theme" value="navy_gold" />
+              <span class="dots" aria-hidden="true"
+                ><i style="background: #1a1a2e"></i
+                ><i style="background: #ffd700"></i
+                ><i style="background: #00bfff"></i
+              ></span>
+              navy_gold
+            </label>
+            <select class="more" id="more" aria-label="Other themes">
+              <option value="">Other themes</option>
+              <option>dark</option>
+              <option>github_dark</option>
+              <option>tokyonight</option>
+              <option>radical</option>
+              <option>gruvbox</option>
+              <option>nord</option>
+              <option>dracula</option>
+              <option>onedark</option>
+              <option>transparent</option>
+              <option value="default">default (light)</option>
+            </select>
+          </div>
+        </fieldset>
+        <button class="primary" type="submit">Show profile</button>
       </form>
 
-      <div id="cards"></div>
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-bar">
+          <h2 id="preview-title">Preview</h2>
+          <div class="canvas-toggle" role="group" aria-label="GitHub theme">
+            <button type="button" data-canvas="dark" aria-pressed="true">
+              GitHub dark
+            </button>
+            <button type="button" data-canvas="light" aria-pressed="false">
+              GitHub light
+            </button>
+          </div>
+          <button class="primary" type="button" id="copy-all">
+            Copy README section
+          </button>
+        </div>
+
+        <div class="frame" id="frame" data-canvas="dark">
+          <article class="markdown-body" id="readme"></article>
+        </div>
+        <p class="hint">
+          Click a card to copy just that card.
+          <span class="kbd-hint"><kbd>/</kbd> jumps to the username.</span>
+        </p>
+
+        <section class="inspector" id="inspector" hidden aria-live="polite">
+          <h3 id="inspector-title"></h3>
+          <p id="inspector-note"></p>
+          <div class="snippet">
+            <pre><code id="inspector-code"></code></pre>
+            <button type="button" id="copy-one">Copy</button>
+          </div>
+          <p class="inspector-links">
+            <a id="inspector-open" target="_blank" rel="noopener"
+              >Open the image</a
+            >
+          </p>
+        </section>
+
+        <details>
+          <summary>Show the README markup</summary>
+          <pre><code id="markup"></code></pre>
+        </details>
+      </section>
 
       <footer>
         <p>
@@ -279,145 +577,434 @@
             href="https://github.com/HwangTaehyun/github-repository-contribution-stats"
             >github-repository-contribution-stats</a
           >
-          by Taehyun Hwang. Every card takes its original query parameters.
+          by Taehyun Hwang. Quotes come from
+          <a href="https://github.com/mudroljub/programming-quotes-api"
+            >programming-quotes-api</a
+          >, as in
+          <a href="https://github.com/PiyushSuthar/github-readme-quotes"
+            >github-readme-quotes</a
+          >
+          by Piyush Suthar. Every card takes its original query parameters.
         </p>
       </footer>
     </main>
 
-    <template id="card-template">
-      <section>
-        <h2></h2>
-        <p class="note"></p>
-        <div class="card-frame">
-          <img class="card" loading="lazy" decoding="async" />
-        </div>
-        <div class="snippet">
-          <pre><code></code></pre>
-          <button class="copy" type="button">Copy</button>
-        </div>
-      </section>
-    </template>
-
     <script>
-      const CARDS = [
-        {
-          title: "Stats",
-          note: "Stars, commits, pull requests, issues and a rank.",
-          path: "/api",
-          params: { show_icons: "true" },
+      const ORIGIN = location.origin;
+      const HOUSE = { rushhiii: "ice", navy_gold: "gold" };
+
+      // Badge colours per theme. Other themes use the rushhiii set.
+      const BADGES = {
+        rushhiii: {
+          views: { labelColor: "555", color: "000000" },
+          stars: { labelColor: "e0fbfc", color: "000000", logoColor: "000000" },
+          forks: { labelColor: "e0fbfc", color: "000000", logoColor: "000000" },
+          followers: {
+            labelColor: "555",
+            color: "000000",
+            logoColor: "e0fbfc",
+          },
         },
-        {
-          title: "Top languages",
-          note: "Languages by size across your repositories.",
-          path: "/api/top-langs",
-          params: { layout: "compact" },
-        },
-        {
-          title: "Streak",
-          note: "Total contributions, current streak and longest streak.",
-          path: "/api/streak",
-          userParam: "user",
-          params: {},
-        },
-        {
-          title: "Contributions",
-          note: "Repositories you have committed to, ranked by stars. Add combine_all_yearly_contributions=true to count every year.",
-          path: "/api/contributors",
-          params: { limit: "5" },
-        },
-        {
-          title: "Pinned repository",
-          note: "Shows your most recently pushed repository. Change repo= to pin another.",
-          path: "/api/pin",
-          params: {},
-          needsRepo: true,
-        },
+        navy_gold: Object.fromEntries(
+          ["views", "stars", "forks", "followers"].map((type) => [
+            type,
+            { labelColor: "1a1a2e", color: "ffd700", logoColor: "00bfff" },
+          ]),
+        ),
+      };
+
+      const FAVICON = {
+        ice: { tile: "#1a1a1a", ring: "#e0fbfc" },
+        gold: { tile: "#1a1a2e", ring: "#ffd700" },
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const form = $("controls");
+      const userInput = $("user");
+      const more = $("more");
+      const frame = $("frame");
+      const readme = $("readme");
+      const inspector = $("inspector");
+
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const url = (path, params) =>
+        `${ORIGIN}${path}?${new URLSearchParams(params)}`;
+
+      /** The cards, in README order, with the profile README's settings. */
+      const cards = (user, theme, repos) => {
+        const look = { theme, hide_border: "true", border_radius: "10" };
+        const badges = BADGES[theme] || BADGES.rushhiii;
+        const badge = (type, label, extra = {}) =>
+          url("/api/badge", {
+            username: user,
+            type,
+            label,
+            ...badges[type],
+            ...extra,
+          });
+        const gh = `https://github.com/${user}`;
+        return [
+          {
+            id: "views",
+            group: "badges",
+            title: "Profile views",
+            note: "Counts a view each time the image loads. The first view imports the total komarev.com already shows.",
+            height: 32,
+            href: gh,
+            src: badge("views", "Profile Views", { abbreviated: "true" }),
+            // The preview shows the total without adding to it.
+            previewSrc: badge("views", "Profile Views", {
+              abbreviated: "true",
+              count: "false",
+            }),
+          },
+          {
+            id: "stars",
+            group: "badges",
+            title: "Stars",
+            note: "Stars across your public repositories.",
+            height: 32,
+            href: `${gh}?tab=repositories&sort=stargazers`,
+            src: badge("stars", "Stars"),
+          },
+          {
+            id: "forks",
+            group: "badges",
+            title: "Forks",
+            note: "Forks of your public repositories.",
+            height: 32,
+            href: `${gh}?tab=repositories&type=source&sort=stargazers`,
+            src: badge("forks", "Forks"),
+          },
+          {
+            id: "followers",
+            group: "badges",
+            title: "Followers",
+            note: "Your follower count.",
+            height: 32,
+            href: `${gh}?tab=followers`,
+            src: badge("followers", "Followers"),
+          },
+          {
+            id: "stats",
+            group: "status",
+            title: "GitHub stats",
+            note: "Stars, all-time commits, pull requests, issues and the rank ring, with private contributions counted.",
+            height: 150,
+            src: url("/api", {
+              username: user,
+              count_private: "true",
+              show_icons: "true",
+              include_all_commits: "true",
+              rank_icon: "github",
+              ...look,
+              cache_seconds: "86400",
+            }),
+          },
+          {
+            id: "streak",
+            group: "status",
+            title: "Contribution streak",
+            note: "Total contributions, the current streak and the longest one.",
+            height: 150,
+            src: url("/api/streak", {
+              user,
+              ...look,
+              cache_seconds: "10800",
+            }),
+          },
+          {
+            id: "langs",
+            group: "status",
+            title: "Most used languages",
+            note: "Languages by size across your repositories, private ones included when the token can see them.",
+            height: 150,
+            src: url("/api/top-langs", {
+              username: user,
+              layout: "compact",
+              ...look,
+              card_width: "350",
+              cache_seconds: "172800",
+            }),
+          },
+          ...repos.map((repo) => ({
+            id: `pin-${repo}`,
+            group: "repos",
+            title: repo,
+            note: "A pinned repository card. Change repo= to show another.",
+            href: `${gh}/${repo}`,
+            src: url("/api/pin", {
+              username: user,
+              repo,
+              ...look,
+              description_lines_count: "7",
+              cache_seconds: "86400",
+            }),
+          })),
+          {
+            id: "contributors",
+            group: "contrib",
+            title: "Top contributions",
+            note: "Repositories you have committed to, ranked by stars, counting every year.",
+            height: 240,
+            src: url("/api/contributors", {
+              username: user,
+              limit: "5",
+              combine_all_yearly_contributions: "true",
+              ...look,
+              cache_seconds: "14400",
+            }),
+          },
+          {
+            id: "quote",
+            group: "contrib",
+            title: "Dev quote",
+            note: "A programming quote, a new one every hour.",
+            height: 240,
+            src: url("/api/quote", { type: "vertical", ...look }),
+          },
+        ];
+      };
+
+      const SECTIONS = [
+        { group: "badges", heading: "" },
+        { group: "status", heading: "GitHub Status" },
+        { group: "repos", heading: "Best Repositories" },
+        { group: "contrib", heading: "Top Contributions &amp; Dev Quote" },
       ];
 
-      const form = document.getElementById("controls");
-      const userInput = document.getElementById("user");
-      const themeInput = document.getElementById("theme");
-      const list = document.getElementById("cards");
-      const template = document.getElementById("card-template");
+      /** One card's markup. The preview escapes `&` and tags the image. */
+      const cardMarkup = (card, preview) => {
+        const src = preview ? esc(card.previewSrc || card.src) : card.src;
+        const size = card.height ? ` height="${card.height}"` : "";
+        const tag = preview ? ` data-card="${esc(card.id)}"` : "";
+        const img = `<img${size} src="${src}" alt="${esc(card.title)}"${tag} />`;
+        return card.href
+          ? `<a href="${preview ? esc(card.href) : card.href}">${img}</a>`
+          : img;
+      };
 
-      const query = new URLSearchParams(location.search);
-      userInput.value = query.get("user") || "rushhiii";
-      themeInput.value = query.get("theme") || "";
+      const sectionMarkup = (list, preview) =>
+        SECTIONS.map(({ group, heading }) => {
+          const items = list.filter((card) => card.group === group);
+          if (!items.length) {
+            return "";
+          }
+          const body = items
+            .map((card) => `  ${cardMarkup(card, preview)}`)
+            .join("\n");
+          const title = heading ? `<h2>${heading}</h2>\n\n` : "";
+          return `${title}<div align="center">\n${body}\n</div>`;
+        })
+          .filter(Boolean)
+          .join("\n\n");
 
-      const cardURL = (card, user, theme, repo) => {
-        const params = new URLSearchParams({
-          [card.userParam || "username"]: user,
-          ...card.params,
-        });
-        if (card.needsRepo) {
-          params.set("repo", repo);
+      /** Your three most-starred repositories that aren't forks. */
+      const topRepos = async (user) => {
+        try {
+          const res = await fetch(
+            `https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&type=owner`,
+          );
+          if (!res.ok) {
+            return [];
+          }
+          return (await res.json())
+            .filter((repo) => !repo.fork && !repo.archived)
+            .sort((a, b) => b.stargazers_count - a.stargazers_count)
+            .slice(0, 3)
+            .map((repo) => repo.name);
+        } catch {
+          return [];
         }
-        if (theme) {
-          params.set("theme", theme);
+      };
+
+      const state = { list: [], selected: "" };
+
+      const paintAccent = (theme) => {
+        const accent = HOUSE[theme] || "";
+        if (accent) {
+          document.documentElement.dataset.accent = accent;
+        } else {
+          delete document.documentElement.dataset.accent;
         }
-        return `${location.origin}${card.path}?${params}`;
+        const { tile, ring } = FAVICON[accent || "ice"];
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${tile}"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="${ring}" stroke-opacity=".22" stroke-width="3"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="${ring}" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 53.41" transform="rotate(-90 16 16)"/></svg>`;
+        const href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        $("favicon").href = href;
+        $("mark").src = href;
+      };
+
+      const currentTheme = () =>
+        form.querySelector('input[name="theme"]:checked')?.value ||
+        more.value ||
+        "rushhiii";
+
+      const select = (id, { scroll = true } = {}) => {
+        const card = state.list.find((c) => c.id === id);
+        readme
+          .querySelectorAll("img.is-selected")
+          .forEach((img) => img.classList.remove("is-selected"));
+        if (!card) {
+          inspector.hidden = true;
+          state.selected = "";
+          return;
+        }
+        state.selected = id;
+        readme
+          .querySelector(`img[data-card="${CSS.escape(id)}"]`)
+          ?.classList.add("is-selected");
+        $("inspector-title").textContent = card.title;
+        $("inspector-note").textContent = card.note;
+        $("inspector-code").textContent = cardMarkup(card, false);
+        $("inspector-open").href = card.previewSrc || card.src;
+        inspector.hidden = false;
+        if (scroll) {
+          inspector.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
       };
 
       const render = async () => {
         const user = userInput.value.trim();
-        const theme = themeInput.value;
-        let repo = "your-repo";
-        try {
-          const res = await fetch(
-            `https://api.github.com/users/${encodeURIComponent(user)}/repos?sort=pushed&per_page=1&type=owner`,
-          );
-          const repos = res.ok ? await res.json() : [];
-          if (repos[0]) {
-            repo = repos[0].name;
+        const theme = currentTheme();
+        paintAccent(theme);
+        frame.setAttribute("aria-busy", "true");
+        const repos = await topRepos(user);
+        state.list = cards(user, theme, repos);
+        readme.innerHTML = sectionMarkup(state.list, true);
+        readme.querySelectorAll("img").forEach((img) => {
+          if (!img.closest("a")) {
+            img.tabIndex = 0;
+            img.setAttribute("role", "button");
           }
-        } catch {
-          // Keep the placeholder; the snippet still shows where the name goes.
-        }
-
-        list.replaceChildren(
-          ...CARDS.map((card) => {
-            const node = template.content.firstElementChild.cloneNode(true);
-            const url = cardURL(card, user, theme, repo);
-            const markdown = `![${card.title}](${url})`;
-            node.querySelector("h2").textContent = card.title;
-            node.querySelector(".note").textContent = card.note;
-            const img = node.querySelector("img");
-            img.src = url;
-            img.alt = `${card.title} card for ${user}`;
-            node.querySelector("code").textContent = markdown;
-            const copy = node.querySelector(".copy");
-            copy.setAttribute("aria-label", `Copy ${card.title} markdown`);
-            copy.addEventListener("click", async () => {
-              try {
-                await navigator.clipboard.writeText(markdown);
-              } catch {
-                const range = document.createRange();
-                range.selectNodeContents(node.querySelector("code"));
-                getSelection().removeAllRanges();
-                getSelection().addRange(range);
-                return;
-              }
-              copy.textContent = "Copied";
-              setTimeout(() => (copy.textContent = "Copy"), 1600);
-            });
-            return node;
-          }),
-        );
+        });
+        $("markup").textContent = sectionMarkup(state.list, false);
+        frame.removeAttribute("aria-busy");
+        select(state.selected, { scroll: false });
       };
+
+      const copy = async (button, text) => {
+        const label = button.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Select and copy";
+        }
+        setTimeout(() => (button.textContent = label), 1600);
+      };
+
+      const setCanvas = (canvas) => {
+        frame.dataset.canvas = canvas;
+        document
+          .querySelectorAll(".canvas-toggle button")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", String(b.dataset.canvas === canvas)),
+          );
+      };
+
+      const syncURL = () => {
+        const next = new URLSearchParams({
+          user: userInput.value.trim(),
+          theme: currentTheme(),
+        });
+        if (frame.dataset.canvas === "light") {
+          next.set("canvas", "light");
+        }
+        history.replaceState(null, "", `?${next}`);
+      };
+
+      // Clicking a card in the preview picks it instead of opening GitHub.
+      readme.addEventListener("click", (event) => {
+        const img = event.target.closest("img[data-card]");
+        if (img) {
+          event.preventDefault();
+          select(img.dataset.card);
+        }
+      });
+      readme.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") {
+          return;
+        }
+        const img =
+          event.target.closest("img[data-card]") ||
+          event.target.querySelector?.("img[data-card]");
+        if (img) {
+          event.preventDefault();
+          select(img.dataset.card);
+        }
+      });
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!form.reportValidity()) {
           return;
         }
-        const next = new URLSearchParams({ user: userInput.value.trim() });
-        if (themeInput.value) {
-          next.set("theme", themeInput.value);
-        }
-        history.replaceState(null, "", `?${next}`);
+        syncURL();
         render();
       });
+      form.addEventListener("change", (event) => {
+        if (event.target === more) {
+          form
+            .querySelectorAll('input[name="theme"]')
+            .forEach((r) => (r.checked = false));
+          if (!more.value) {
+            form.querySelector('input[value="rushhiii"]').checked = true;
+          }
+        } else if (event.target.name === "theme") {
+          more.value = "";
+        } else {
+          return;
+        }
+        syncURL();
+        render();
+      });
+      document.querySelectorAll(".canvas-toggle button").forEach((button) =>
+        button.addEventListener("click", () => {
+          setCanvas(button.dataset.canvas);
+          syncURL();
+        }),
+      );
+      $("copy-all").addEventListener("click", (event) =>
+        copy(event.currentTarget, $("markup").textContent),
+      );
+      $("copy-one").addEventListener("click", (event) =>
+        copy(event.currentTarget, $("inspector-code").textContent),
+      );
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "/" &&
+          !event.target.closest?.("input, select, textarea")
+        ) {
+          event.preventDefault();
+          userInput.focus();
+          userInput.select();
+        }
+      });
 
+      const query = new URLSearchParams(location.search);
+      userInput.value = query.get("user") || "rushhiii";
+      const startTheme = query.get("theme") || "rushhiii";
+      const radio = form.querySelector(
+        `input[name="theme"][value="${CSS.escape(startTheme)}"]`,
+      );
+      if (radio) {
+        radio.checked = true;
+      } else {
+        more.value = startTheme;
+        if (!more.value) {
+          form.querySelector('input[value="rushhiii"]').checked = true;
+        }
+      }
+      setCanvas(
+        query.get("canvas") ||
+          (matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark"),
+      );
       render();
     </script>
   </body>
