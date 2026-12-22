@@ -11,6 +11,7 @@ import {
   sortRows,
   toRows,
 } from "../src/cards/contributors.js";
+import { excludeRepositories } from "../src/common/envs.js";
 import { splitTimeRange } from "../src/fetchers/contributors.js";
 
 /**
@@ -219,6 +220,80 @@ describe("contributors api", () => {
     expect(svg).toContain("rushhiii's GitHub Contributor Stats");
     expect(svg.indexOf(">shared<")).toBeLessThan(svg.indexOf(">old<"));
     expect(svg).toContain("org/shared (B)");
+  });
+
+  it.each([
+    ["recent", {}],
+    ["all-years", { combine_all_yearly_contributions: "true" }],
+  ])(
+    "leaves private repositories out of the %s list",
+    async (_, extraParams) => {
+      const nodes = [
+        { ...repo("open", 1), isPrivate: false },
+        { ...repo("secret", 9), isPrivate: true },
+      ];
+      const queries = [];
+      mock.onPost("https://api.github.com/graphql").reply((config) => {
+        queries.push(JSON.parse(config.data).query);
+        return [
+          200,
+          {
+            data: {
+              user: {
+                name: "Octo",
+                repositoriesContributedTo: { nodes },
+                contributionsCollection: {
+                  contributionYears: [2025],
+                  commitContributionsByRepository: nodes.map((repository) => ({
+                    contributions: { totalCount: 2 },
+                    repository,
+                  })),
+                },
+              },
+            },
+          },
+        ];
+      });
+      mock
+        .onGet(/avatars/)
+        .reply(200, Buffer.from("x"), { "content-type": "image/png" });
+
+      const response = res();
+      await contributors(
+        { query: { username: "octocat", ...extraParams } },
+        response,
+      );
+      const svg = response.send.mock.calls[0][0];
+      expect(svg).toContain(">open<");
+      expect(svg).not.toContain("secret");
+      expect(queries.at(-1)).toContain("isPrivate");
+    },
+  );
+
+  it("leaves out repositories named in EXCLUDE_REPO", async () => {
+    excludeRepositories.push("skipped");
+    try {
+      mock.onPost("https://api.github.com/graphql").reply(200, {
+        data: {
+          user: {
+            name: "Octo",
+            repositoriesContributedTo: {
+              nodes: [repo("kept", 1), repo("skipped", 9)],
+            },
+          },
+        },
+      });
+      mock
+        .onGet(/avatars/)
+        .reply(200, Buffer.from("x"), { "content-type": "image/png" });
+      const response = res();
+      await contributors({ query: { username: "octocat" } }, response);
+      const svg = response.send.mock.calls[0][0];
+      expect(svg).toContain(">kept<");
+      expect(svg).not.toContain("skipped");
+    } finally {
+      excludeRepositories.pop();
+    }
   });
 
   it("shows an error card when the user does not exist", async () => {

@@ -5,6 +5,7 @@
 // rotation. Usernames go in as GraphQL variables, not string interpolation.
 
 import axios from "axios";
+import { excludeRepositories } from "../common/envs.js";
 import { CustomError } from "../common/error.js";
 import { request, REQUEST_TIMEOUT } from "../common/http.js";
 import { logger } from "../common/log.js";
@@ -19,6 +20,7 @@ const REPO_FIELDS = `
   name
   nameWithOwner
   stargazerCount
+  isPrivate
 `;
 
 /**
@@ -28,6 +30,7 @@ const REPO_FIELDS = `
  *   name: string,
  *   nameWithOwner: string,
  *   stargazerCount: number,
+ *   isPrivate?: boolean,
  *   numOfMyContributions?: number,
  * }} ContributedRepo
  * @typedef {{ name: string, repos: ContributedRepo[] }} ContributorData
@@ -234,14 +237,24 @@ const fetchAllYearsContributions = async (login) => {
 };
 
 /**
+ * Public repositories only: the token may see private ones, but cards are
+ * public. Repositories in EXCLUDE_REPO are left out too.
+ *
  * @param {string} login GitHub username.
  * @param {{ combineAll?: boolean }} [options] Options.
  * @returns {Promise<ContributorData>} Data.
  */
-const fetchContributorData = (login, options = {}) =>
-  options.combineAll
-    ? fetchAllYearsContributions(login)
-    : fetchRecentContributions(login);
+const fetchContributorData = async (login, options = {}) => {
+  const { name, repos } = options.combineAll
+    ? await fetchAllYearsContributions(login)
+    : await fetchRecentContributions(login);
+  return {
+    name,
+    repos: repos.filter(
+      (repo) => !repo.isPrivate && !excludeRepositories.includes(repo.name),
+    ),
+  };
+};
 
 /**
  * First page of a repository's contributors (REST), [] on failure.
