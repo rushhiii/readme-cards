@@ -111,6 +111,7 @@ too: see [the theme gallery](themes/README.md).
 | Variable | Purpose |
 |---|---|
 | `PAT_1` | GitHub token. Add `PAT_2`, `PAT_3`… to spread the rate limit; a failing token falls through to the next. |
+| `OWNER` | Your GitHub username (comma-separated for several). Half of each GitHub rate limit is kept for these users; everyone else gets a "busy" card once the other half is used. Defaults to the owner of the repository Vercel deploys. |
 | `WHITELIST` | Optional. Comma-separated usernames allowed to use the deployment, e.g. `rushhiii,a-friend`. Leave unset to allow anyone. |
 | `GIST_WHITELIST` | Optional. The same, for gist IDs. |
 | `EXCLUDE_REPO` | Optional. Comma-separated repositories to leave out of the stats, languages and contributions cards, by name only (`my-repo`, not `me/my-repo`). |

@@ -72,7 +72,7 @@ export default async (req, res) => {
   }
 
   res.setHeader("Content-Type", asJSON ? "application/json" : "image/svg+xml");
-  const access = guardAccess({
+  const access = await guardAccess({
     res,
     id: user,
     type: "username",

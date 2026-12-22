@@ -93,7 +93,7 @@ export default async (req, res) => {
     return fail("unknown type", 400);
   }
 
-  const access = guardAccess({
+  const access = await guardAccess({
     res,
     id: username,
     type: "username",

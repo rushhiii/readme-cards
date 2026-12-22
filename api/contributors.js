@@ -81,7 +81,12 @@ export default async (req, res) => {
   res.setHeader("Content-Type", "image/svg+xml");
 
   const colors = { title_color, text_color, bg_color, border_color, theme };
-  const access = guardAccess({ res, id: username, type: "username", colors });
+  const access = await guardAccess({
+    res,
+    id: username,
+    type: "username",
+    colors,
+  });
   if (!access.isPassed) {
     return access.result;
   }
