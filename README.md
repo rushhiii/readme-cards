@@ -55,6 +55,12 @@ for its parameters.
   <a href="docs/cards.md#quote"><img height="160" src="https://rushhiii-cards.vercel.app/api/quote?type=horizontal&theme=rushhiii&hide_border=true&border_radius=10" alt="A programming quote" /></a>
 </p>
 
+The terminal loops, and the names in it are real links:
+
+<p align="center">
+  <a href="https://rushhiii-cards.vercel.app/api/terminal?username=rushhiii&repos=Scriptable-iOSWidgets:scriptablehub,viora,klyvanta-docs,bashfolio&bio=Rushi,%20CS%20student%20at%20TMU,%20Toronto&site=rushhiii.vercel.app&theme=rushhiii&hide_border=true&border_radius=10&open="><img ismap src="https://rushhiii-cards.vercel.app/api/terminal?username=rushhiii&repos=Scriptable-iOSWidgets:scriptablehub,viora,klyvanta-docs,bashfolio&bio=Rushi,%20CS%20student%20at%20TMU,%20Toronto&site=rushhiii.vercel.app&theme=rushhiii&hide_border=true&border_radius=10" alt="A terminal typing whoami, ls ~/projects and cat live.txt" /></a>
+</p>
+
 | Card | Path | Short path | Parameters |
 |---|---|---|---|
 | Stats | `/api` | `/stats` | [Stats card](docs/stats-cards.md#github-stats-card) |
@@ -64,6 +70,7 @@ for its parameters.
 | Pinned repository | `/api/pin` | `/pin` | [Extra pins](docs/stats-cards.md#github-extra-pins) |
 | Gist | `/api/gist` | `/gist` | [Gist pins](docs/stats-cards.md#github-gist-pins) |
 | WakaTime | `/api/wakatime` | `/wakatime` | [WakaTime card](docs/stats-cards.md#wakatime-stats-card) |
+| Terminal, with clickable projects | `/api/terminal` | `/terminal` | [Terminal](docs/cards.md#terminal) |
 | Badges: views, stars, forks, followers | `/api/badge` | `/badge` | [Badges](docs/cards.md#badges) |
 | Dev quote | `/api/quote` | `/quote` | [Quote](docs/cards.md#quote) |
 
@@ -156,4 +163,5 @@ npm run lint
   read at runtime from
   [programming-quotes-api](https://github.com/mudroljub/programming-quotes-api),
   not copied here.
-- Badge icons are [Octicons](https://github.com/primer/octicons) (MIT).
+- The `repo` and `github` badge icons are
+  [Octicons](https://github.com/primer/octicons) (MIT).

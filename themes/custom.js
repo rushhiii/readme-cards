@@ -55,3 +55,10 @@ export const CUSTOM_STREAK_THEMES = {
     excludeDaysLabel: "#FFFFFF",
   },
 };
+
+/** Terminal card: hex with "#". Other themes derive these from their own. */
+export const CUSTOM_TERMINAL_THEMES = {
+  // Bashfolio's prompt green and listing cyan.
+  rushhiii: { prompt: "#9fffb3", link: "#8be9fd", output: "#aab6bd" },
+  navy_gold: { prompt: "#abd200", link: "#00bfff", output: "#b9bccb" },
+};

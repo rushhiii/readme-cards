@@ -67,6 +67,14 @@ describe("badge rendering", () => {
     expect(svg).toContain('viewBox="0 0 16 16" fill="#333"');
   });
 
+  it("draws the four default icons as one set, and escapes quotes", () => {
+    for (const logo of ["eye", "star", "fork", "people"]) {
+      const svg = renderBadge({ label: '"x', message: "1", logo });
+      expect(svg).toContain('stroke="currentColor" stroke-width="1.5"');
+      expect(svg).toContain('aria-label="&#34;X: 1"');
+    }
+  });
+
   it("parses colours and picks readable text", () => {
     expect(parseColor("E0FBFC", "#555")).toBe("#e0fbfc");
     expect(parseColor("gray", "#000")).toBe("#555555");

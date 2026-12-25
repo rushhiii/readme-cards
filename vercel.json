@@ -41,6 +41,10 @@
     {
       "source": "/quote",
       "destination": "/api/quote"
+    },
+    {
+      "source": "/terminal",
+      "destination": "/api/terminal"
     }
   ]
 }

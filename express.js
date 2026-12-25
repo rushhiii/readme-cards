@@ -9,6 +9,7 @@ import streakCard from "./api/streak.js";
 import contributorsCard from "./api/contributors.js";
 import badge from "./api/badge.js";
 import quoteCard from "./api/quote.js";
+import terminalCard from "./api/terminal.js";
 import express from "express";
 
 const app = express();
@@ -24,6 +25,7 @@ const routes = [
   ["/api/contributors", "/contributors", contributorsCard],
   ["/api/badge", "/badge", badge],
   ["/api/quote", "/quote", quoteCard],
+  ["/api/terminal", "/terminal", terminalCard],
 ];
 for (const [path, alias, handler] of routes) {
   app.get([path, alias], handler);

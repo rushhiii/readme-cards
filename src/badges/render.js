@@ -1,28 +1,26 @@
 // @ts-check
 // "for-the-badge" badges, drawn the way shields.io draws them: 28px tall,
 // uppercase Verdana, a light label on the left and a bold message on the
-// right, with an optional 14px icon before the label.
+// right, with an optional 16px icon before the label.
 
 import { icons } from "../common/icons.js";
 import { encodeHTML } from "../common/html.js";
 import { CSS_COLORS } from "../streak/colors.js";
+import { lineIcons } from "./icons.js";
 import { verdanaWidth } from "./verdana.js";
 
 const HEIGHT = 28;
 const FONT_SIZE = 10;
 const LETTER_SPACING = 1.25;
 const PADDING = 12;
-const LOGO_SIZE = 14;
+const LOGO_SIZE = 16;
 const LOGO_LEFT = 9;
 const LOGO_GAP = 6;
 
-/** Octicon paths (16×16) a badge can show with `logo=`. */
+/** Icons (16×16) a badge can show with `logo=`. */
 const LOGOS = {
-  star: icons.star,
-  fork: icons.fork,
-  eye: icons.reviews,
+  ...lineIcons,
   repo: icons.contribs,
-  "person-add": `<path d="M7.9 8.548h-.001a5.528 5.528 0 0 1 3.1 4.659.75.75 0 1 1-1.498.086A4.01 4.01 0 0 0 5.5 9.5a4.01 4.01 0 0 0-4.001 3.793.75.75 0 1 1-1.498-.085 5.527 5.527 0 0 1 3.1-4.66 3.5 3.5 0 1 1 4.799 0ZM13.25 0a.75.75 0 0 1 .75.75V2h1.25a.75.75 0 0 1 0 1.5H14v1.25a.75.75 0 0 1-1.5 0V3.5h-1.25a.75.75 0 0 1 0-1.5h1.25V.75a.75.75 0 0 1 .75-.75ZM5.5 4a2 2 0 1 0-.001 3.999A2 2 0 0 0 5.5 4Z"/>`,
   github: `<path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>`,
 };
 
@@ -152,10 +150,11 @@ const renderBadge = ({
   const messageInk = textColorFor(color);
   const title = encodeHTML(
     hasLabel ? `${labelText}: ${messageText}` : messageText,
-  );
+  ).replace(/"/g, "&#34;");
 
+  const ink = logoColor || labelInk;
   const logoMarkup = path
-    ? `<svg x="${LOGO_LEFT}" y="${(HEIGHT - LOGO_SIZE) / 2}" width="${LOGO_SIZE}" height="${LOGO_SIZE}" viewBox="0 0 16 16" fill="${logoColor || labelInk}">${path}</svg>`
+    ? `<svg x="${LOGO_LEFT}" y="${(HEIGHT - LOGO_SIZE) / 2}" width="${LOGO_SIZE}" height="${LOGO_SIZE}" viewBox="0 0 16 16" fill="${ink}" color="${ink}">${path}</svg>`
     : "";
   const labelMarkup = hasLabel
     ? `<text transform="scale(.1)" x="${round((labelStart + labelTextWidth / 2) * 10)}" y="175" textLength="${round(labelTextWidth * 10)}" fill="${labelInk}">${encodeHTML(labelText)}</text>`

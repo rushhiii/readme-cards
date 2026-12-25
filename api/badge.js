@@ -19,8 +19,8 @@ import { fetchProfileCounts } from "../src/fetchers/badges.js";
 const TYPES = {
   stars: { label: "Stars", logo: "star" },
   forks: { label: "Forks", logo: "fork" },
-  followers: { label: "Followers", logo: "person-add" },
-  views: { label: "Profile Views", logo: "" },
+  followers: { label: "Followers", logo: "people" },
+  views: { label: "Profile Views", logo: "eye" },
 };
 
 /**

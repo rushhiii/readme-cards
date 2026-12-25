@@ -595,22 +595,28 @@
 
       // Badge colours per theme. Other themes use the rushhiii set.
       const BADGES = {
-        rushhiii: {
-          views: { labelColor: "555", color: "000000" },
-          stars: { labelColor: "e0fbfc", color: "000000", logoColor: "000000" },
-          forks: { labelColor: "e0fbfc", color: "000000", logoColor: "000000" },
-          followers: {
-            labelColor: "555",
-            color: "000000",
-            logoColor: "e0fbfc",
-          },
-        },
+        rushhiii: Object.fromEntries(
+          ["views", "stars", "forks", "followers"].map((type) => [
+            type,
+            { labelColor: "1a1a1a", color: "2b3032", logoColor: "e0fbfc" },
+          ]),
+        ),
         navy_gold: Object.fromEntries(
           ["views", "stars", "forks", "followers"].map((type) => [
             type,
             { labelColor: "1a1a2e", color: "ffd700", logoColor: "00bfff" },
           ]),
         ),
+      };
+
+      // What the terminal prints on the owner's own profile README. Anyone else
+      // gets their GitHub bio and most-starred repositories.
+      const TERMINAL = {
+        rushhiii: {
+          repos:
+            "Scriptable-iOSWidgets:scriptablehub,viora,klyvanta-docs,bashfolio",
+          bio: "Rushi, CS student at TMU, Toronto",
+        },
       };
 
       const FAVICON = {
@@ -634,8 +640,28 @@
       const url = (path, params) =>
         `${ORIGIN}${path}?${new URLSearchParams(params)}`;
 
+      /** The terminal. `open=` goes last: a click adds its position there. */
+      const terminal = (user, look, repos, site) => {
+        const src = url("/api/terminal", {
+          username: user,
+          ...(repos.length ? { repos: repos.join(",") } : {}),
+          ...TERMINAL[user.toLowerCase()],
+          site: site.replace(/^https?:\/\//i, "").replace(/\/$/, ""),
+          ...look,
+        });
+        return {
+          id: "terminal",
+          group: "about",
+          title: "Terminal",
+          note: "Types your bio, projects and site, clears and starts again. In a README each project name and the site is a link. Keep both addresses the same apart from open=.",
+          src,
+          href: `${src}&open=`,
+          clickMap: true,
+        };
+      };
+
       /** The cards, in README order, with the profile README's settings. */
-      const cards = (user, theme, repos) => {
+      const cards = (user, theme, repos, site) => {
         const look = { theme, hide_border: "true", border_radius: "10" };
         const badges = BADGES[theme] || BADGES.rushhiii;
         const badge = (type, label, extra = {}) =>
@@ -731,6 +757,7 @@
               cache_seconds: "172800",
             }),
           },
+          terminal(user, look, repos, site),
           ...repos.map((repo) => ({
             id: `pin-${repo}`,
             group: "repos",
@@ -772,6 +799,7 @@
 
       const SECTIONS = [
         { group: "badges", heading: "" },
+        { group: "about", heading: "About" },
         { group: "status", heading: "GitHub Status" },
         { group: "repos", heading: "Best Repositories" },
         { group: "contrib", heading: "Top Contributions &amp; Dev Quote" },
@@ -782,7 +810,8 @@
         const src = preview ? esc(card.previewSrc || card.src) : card.src;
         const size = card.height ? ` height="${card.height}"` : "";
         const tag = preview ? ` data-card="${esc(card.id)}"` : "";
-        const img = `<img${size} src="${src}" alt="${esc(card.title)}"${tag} />`;
+        const map = card.clickMap ? " ismap" : "";
+        const img = `<img${map}${size} src="${src}" alt="${esc(card.title)}"${tag} />`;
         return card.href
           ? `<a href="${preview ? esc(card.href) : card.href}">${img}</a>`
           : img;
@@ -819,6 +848,22 @@
             .map((repo) => repo.name);
         } catch {
           return [];
+        }
+      };
+
+      /** The website on the user's profile, if it is a web address. */
+      const website = async (user) => {
+        try {
+          const res = await fetch(
+            `https://api.github.com/users/${encodeURIComponent(user)}`,
+          );
+          const blog = res.ok ? (await res.json()).blog || "" : "";
+          const link = new URL(
+            /^https?:/i.test(blog) ? blog : `https://${blog}`,
+          );
+          return link.href;
+        } catch {
+          return "";
         }
       };
 
@@ -872,8 +917,11 @@
         const theme = currentTheme();
         paintAccent(theme);
         frame.setAttribute("aria-busy", "true");
-        const repos = await topRepos(user);
-        state.list = cards(user, theme, repos);
+        const [repos, site] = await Promise.all([
+          topRepos(user),
+          website(user),
+        ]);
+        state.list = cards(user, theme, repos, site);
         readme.innerHTML = sectionMarkup(state.list, true);
         readme.querySelectorAll("img").forEach((img) => {
           if (!img.closest("a")) {
