@@ -15,9 +15,9 @@ profile README, all from one Vercel deployment.
 </p>
 
 <p>
-  <a href="https://github.com/rushhiii?tab=repositories&sort=stargazers"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=stars&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Stars badge for rushhiii" /></a>
-  <a href="https://github.com/rushhiii?tab=repositories"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=forks&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Forks badge for rushhiii" /></a>
-  <a href="https://github.com/rushhiii?tab=followers"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=followers&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Followers badge for rushhiii" /></a>
+  <a href="https://github.com/rushhiii?tab=repositories&sort=stargazers"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=stars&logo=star&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Stars badge for rushhiii" /></a>
+  <a href="https://github.com/rushhiii?tab=repositories"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=forks&logo=fork&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Forks badge for rushhiii" /></a>
+  <a href="https://github.com/rushhiii?tab=followers"><img src="https://rushhiii-cards.vercel.app/api/badge?username=rushhiii&type=followers&logo=people&labelColor=1a1a1a&color=2b2b2b&logoColor=e0fbfc" alt="Followers badge for rushhiii" /></a>
 </p>
 
 **[Open the builder](https://rushhiii-cards.vercel.app)** ·
